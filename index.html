@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة كتب كتاب</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Cairo', sans-serif;
+  text-align:center;
+}
+
+/* شاشة البداية */
+#doorContainer {
+  height:100vh;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* باب مودرن فيلا */
+#door {
+  width:260px;
+  height:450px;
+  background:#bde0fe;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  transition:1.2s;
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* خطوط ديكور */
+#door::after {
+  content:'';
+  position:absolute;
+  width:80%;
+  height:80%;
+  top:10%;
+  left:10%;
+  border:2px solid rgba(255,255,255,0.6);
+  border-radius:15px;
+}
+
+/* مقبض */
+#door::before {
+  content:'';
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#333;
+  border-radius:50%;
+  right:20px;
+  top:50%;
+}
+
+.open {
+  transform:rotateY(-110deg);
+}
+
+/* صفحة الدعوة */
+#invitation {
+  display:none;
+  height:100vh;
+  background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200');
+  background-size:cover;
+  background-position:center;
+  color:#222;
+  padding-top:80px;
+  backdrop-filter:brightness(0.9);
+}
+
+h1 {
+  font-size:42px;
+}
+
+.countdown {
+  font-size:22px;
+  margin:20px;
+  font-weight:bold;
+}
+
+.btn {
+  display:inline-block;
+  margin:10px;
+  padding:12px 20px;
+  background:#d4af37;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.overlay {
+  background:rgba(255,255,255,0.6);
+  display:inline-block;
+  padding:20px;
+  border-radius:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="doorContainer">
+  <div id="door" onclick="openDoor()"></div>
+</div>
+
+<div id="invitation">
+  <div class="overlay">
+    <h1>Ahmed & Norhan</h1>
+    <p>يسرنا دعوتكم لحضور كتب كتابنا</p>
+
+    <p>📅 3 / 6 / 2026</p>
+    <p>📍 كافيه لافا</p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <a class="btn" href="https://maps.app.goo.gl/EYrHwUNJXBzxMFXDA" target="_blank">
+      📍 عرض اللوكيشن
+    </a>
+
+    <br>
+
+    <a class="btn" href="https://wa.me/201021969896">
+      💬 تأكيد عبر واتساب
+    </a>
+  </div>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+function openDoor() {
+  document.getElementById("door").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("doorContainer").style.display="none";
+    document.getElementById("invitation").style.display="block";
+    document.getElementById("music").play();
+  },1200);
+}
+
+// countdown
+var countDownDate = new Date("June 3, 2026 20:00:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+  var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+
+  document.getElementById("countdown").innerHTML =
+  "متبقي: " + days + " يوم " + hours + " ساعة " + minutes + " دقيقة";
+
+}, 1000);
+</script>
+
+</body>
+</html>
